@@ -13,10 +13,30 @@
 #toast{position:fixed;left:50%;top:48%;transform:translate(-50%,-50%);background:#101b28ed;padding:13px 20px;border-radius:14px;border:1px solid #ffffff33;font-weight:800;text-align:center;display:none;max-width:85%}
 #start{position:fixed;inset:0;background:linear-gradient(#10202dcc,#07111fee);display:grid;place-items:center;padding:22px}.startcard{max-width:420px;width:100%;background:#17283a;border:1px solid #ffffff2a;border-radius:22px;padding:24px;text-align:center;box-shadow:0 18px 60px #0008}.startcard h1{font-size:27px;margin:4px 0 8px}.startcard p{color:#c5d4e0;font-size:14px;line-height:1.5}.primary{background:#087bd1;border:0;border-radius:13px;color:#fff;font-weight:900;padding:14px 25px;font-size:16px;width:100%;margin-top:10px}
 @media(max-width:600px){#mapbox{width:124px;height:124px;top:83px}#mission{max-width:145px;font-size:11px}.panel{padding:7px 9px}.big{font-size:18px}.btn{min-width:49px;min-height:52px}.pedal{min-width:59px;height:65px}}
+
+/* Diseño horizontal para móviles */
+@media (orientation:landscape) and (max-height:520px) {
+  #top{top:6px;left:8px;right:8px}
+  #mapbox{top:62px;right:8px;width:112px;height:112px}
+  #mission{top:62px;left:8px;max-width:165px}
+  #controls{bottom:7px;padding:0 10px}
+  .btn{min-height:44px;min-width:48px;padding:5px}
+  .pedal{height:54px;min-width:54px}
+  .label{font-size:9px}
+  .big{font-size:17px}
+}
+#rotateNotice{display:none;position:fixed;inset:0;z-index:20;background:#101b28f5;color:white;place-items:center;text-align:center;padding:25px}
+#rotateNotice .inner{max-width:280px;font-weight:800;font-size:20px}
+#rotateNotice span{display:block;font-size:48px;margin-bottom:12px}
+@media (orientation:portrait) and (max-width:900px){
+  #rotateNotice{display:grid}
+}
+
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
+<div id="rotateNotice"><div class="inner"><span>↻</span>Gira tu teléfono en horizontal para jugar</div></div>
 <div id="top">
  <div class="panel"><div class="stat">VELOCIDAD</div><div class="big"><span id="speed">0</span> <small style="font-size:11px">KM/H</small></div></div>
  <div class="panel"><div class="stat">RUTA URBANA 26</div><div class="big" id="progress">0 / 8</div></div>
@@ -69,7 +89,7 @@ function update(dt){if(!started)return;let target=throttle?92:0;if(braking)targe
 let s=stops[passed];if(s){let gap=s.d-dist;if(gap<65&&gap>-25&&speed<5){document.getElementById('hint').textContent='Abre las puertas para recoger pasajeros.';if(doors){passed++;doors=false;toast('Pasajeros a bordo · Parada completada');document.getElementById('progress').textContent=passed+' / 8';if(passed===8)toast('¡Ruta completada! Excelente conducción.')} }else if(gap>0){document.getElementById('hint').textContent='Próxima parada en '+Math.max(0,Math.round(gap))+' m · Reduce la velocidad.'}else{document.getElementById('hint').textContent='Te pasaste de la parada. Continúa con cuidado.'}}
 document.getElementById('speed').textContent=Math.round(speed);document.getElementById('stopname').textContent=passed<8?stops[passed].n:'Ruta completada';}
 let last=performance.now();function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-document.getElementById('play').onclick=()=>{started=true;document.getElementById('start').style.display='none'};
+document.getElementById('play').onclick=()=>{started=true;document.getElementById('start').style.display='none';if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});};
 document.querySelectorAll('[data-steer]').forEach(b=>{let v=+b.dataset.steer;b.addEventListener('pointerdown',e=>{e.preventDefault();steer=v;b.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{steer=0;b.classList.remove('active')}))});
 function hold(id,fn){let b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();fn(true);b.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{fn(false);b.classList.remove('active')}))}
 hold('gas',v=>throttle=v);hold('brake',v=>braking=v);
