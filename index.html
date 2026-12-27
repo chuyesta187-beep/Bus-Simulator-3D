@@ -66,6 +66,22 @@ button:active svg,button.on svg{animation:salta .3s infinite alternate}
 #info{font-size:15px;line-height:2;max-width:24%}
 #x{position:absolute;top:10px;right:max(14px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:#e8352a;font-size:22px}
 button,#wheel,#map{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+/* Cabina y mandos estilo simulador móvil */
+#top{left:10px;top:50%;right:auto;transform:translateY(-50%);display:flex;flex-direction:column;flex-wrap:nowrap;gap:9px;max-width:none;align-items:stretch}
+#top button{width:78px;min-width:78px;height:66px;padding:4px 3px;border-radius:13px;background:#101923eF;border:2px solid #8295a8;font-size:12px;box-shadow:0 3px 8px #0008}
+#top button svg{width:34px;height:34px}
+#top button .emoji{font-size:25px;line-height:26px}
+#top [data-t=rev]{position:fixed;left:calc(100vw - 88px);top:50%;transform:translateY(-50%);width:68px;height:112px;min-width:68px;background:#101923f2;border:2px solid #8295a8;font-size:15px}
+#ped{right:12px;bottom:12px;gap:10px;align-items:flex-end}
+#ped button{width:72px;height:100px;border:2px solid #9aa9b8;border-radius:13px;background:linear-gradient(145deg,#66717d,#252c35 65%);font-size:12px;box-shadow:0 5px 0 #080b0f}
+#ped button+button{height:132px}
+#ped button svg{width:42px;height:42px}
+#wheel{left:18px;bottom:14px;width:132px;height:132px;z-index:4}
+#map{width:min(112px,27vmin);height:min(112px,27vmin);border-radius:12px;border:3px solid #d6e2ed;box-shadow:0 3px 12px #0008}
+#hud{top:auto;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;text-align:center;background:#101923eF;border:1px solid #8fa3b8;z-index:3}
+#v{font-size:26px}
+@media (orientation:portrait){#top{left:calc(10px + env(safe-area-inset-top));top:50%;right:auto}#top [data-t=rev]{left:calc(100vw - 88px)}#ped{right:12px;bottom:12px}#wheel{left:18px;bottom:14px}}
 </style>
 </head>
 <body>
@@ -234,6 +250,45 @@ const puertaCab=box(.06,1.6,.9,mat(0x9fc4dd,{transparent:true,opacity:.35}),-1.2
  const espejo=box(.72,.09,.12,cuero,.05,3.12,5.12,cab);
  box(.62,.035,.035,mat(0x9fc4dd,{metalness:.5,roughness:.2}),.05,3.17,5.05,cab);
  for(const x of[-1.25,1.25])box(.12,1.55,.16,cuero,x,2.5,4.95,cab);
+
+// Cabina 3D reforzada: parabrisas panorámico, marcos, tablero e instrumentos.
+// El cristal frontal queda abierto para conservar la vista de conducción.
+for(const x of[-1.27,1.27]){
+ const pilar=box(.13,1.55,.16,cuero,x,2.78,5.34,cab);pilar.rotation.z=x<0?-.08:.08;
+ box(.16,.12,.42,metal,x,2.05,5.28,cab);
+}
+box(2.55,.16,.2,cuero,0,3.48,5.25,cab);
+// Consola central y pantalla de navegación
+box(.58,.48,.16,cuero,-.72,1.98,4.63,cab);
+box(.43,.29,.035,mat(0x10243a,{emissive:0x163b63}),-.72,2.02,4.535,cab);
+for(let i=0;i<4;i++)box(.07,.045,.025,mat(0x5e788e),-.88+i*.105,1.78,4.55,cab);
+// Rejillas de ventilación y mandos físicos
+for(const x of[-1.08,-.82,.98,1.18]){
+ box(.19,.13,.045,mat(0x111820),x,2.12,4.65,cab);
+ for(let j=0;j<3;j++)box(.14,.012,.012,metal,x,2.08+j*.035,4.62,cab);
+}
+for(let i=0;i<6;i++){
+ const sw=box(.11,.09,.07,mat([0xe04435,0x263d55,0x263d55,0xffc400,0x263d55,0x263d55][i]),-.48+i*.19,1.72,4.56,cab);
+ sw.rotation.x=-.15;
+}
+// Volante más definido, con tres radios y centro acolchado
+const volanteCentro=new T.Mesh(new T.CylinderGeometry(.14,.14,.12,20),cuero);
+volanteCentro.position.set(.6,1.82,4.66);volanteCentro.rotation.x=Math.PI/2;cab.add(volanteCentro);
+for(let a=0;a<3;a++){
+ const ang=a*Math.PI*2/3-Math.PI/2;
+ const radio=box(.055,.34,.055,metal,.6+Math.cos(ang)*.17,1.82+Math.sin(ang)*.17,4.66, cab);
+ radio.rotation.z=-ang;
+}
+// Asiento del conductor y apoyacabezas
+box(.78,.22,.72,cuero,.55,1.05,2.75,cab);
+box(.78,.95,.2,cuero,.55,1.55,2.45,cab);
+box(.42,.2,.18,mat(0x303943),.55,2.12,2.48,cab);
+// Espejo interior y espejo lateral visible desde cabina
+box(.52,.07,.1,cuero,0,3.22,5.12,cab);
+box(.44,.035,.025,mat(0x9fc4dd,{metalness:.5,roughness:.2}),0,3.25,5.07,cab);
+const espejoLateral=box(.08,.55,.1,cuero,-1.48,2.65,4.1,cab);
+box(.035,.42,.025,mat(0x9fc4dd,{metalness:.55,roughness:.18}),-1.53,2.65,4.04,cab);
+
 function pintaTablero(){gtx.needsUpdate=true;puertaCab.position.z+=((abierta?3.9:4.7)-puertaCab.position.z)*.15;plumas.forEach(g=>g.rotation.z=1.35);const v=Math.round(Math.abs(b.v)*3.6);tg.fillStyle='#0b1622';tg.fillRect(0,0,256,96);
 tg.strokeStyle='#2c4a66';tg.lineWidth=8;tg.beginPath();tg.arc(64,68,48,Math.PI,2*Math.PI);tg.stroke();
 tg.strokeStyle='#ffc400';tg.beginPath();tg.arc(64,68,48,Math.PI,Math.PI*(1+Math.min(v,80)/80));tg.stroke();
