@@ -83,41 +83,6 @@ button,#wheel,#map{touch-action:none;-webkit-touch-callout:none;-webkit-tap-high
 #v{font-size:26px}
 @media (orientation:portrait){#top{left:calc(10px + env(safe-area-inset-top));top:50%;right:auto}#top [data-t=rev]{left:calc(100vw - 88px)}#ped{right:12px;bottom:12px}#wheel{left:18px;bottom:14px}}
 
-/* Ajuste táctil para pantallas pequeñas: el juego gira a horizontal en vertical. */
-@media (orientation:portrait){
- #app{width:100dvh;height:100vw}
- #top{left:7px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;gap:5px!important}
- #top button{width:48px!important;min-width:48px!important;height:48px!important;padding:2px!important;font-size:9px!important;border-radius:10px!important;gap:0!important}
- #top button svg{width:25px!important;height:25px!important}
- #top button .emoji{font-size:20px!important;line-height:21px!important}
- #top [data-t=rev]{left:auto!important;right:7px!important;top:50%!important;transform:translateY(-50%)!important;width:48px!important;min-width:48px!important;height:82px!important;font-size:12px!important}
- #top [data-t=rev] svg{width:29px!important;height:29px!important}
- #wheel{left:7px!important;bottom:7px!important;width:88px!important;height:88px!important}
- #ped{right:7px!important;bottom:7px!important;gap:6px!important}
- #ped button{width:52px!important;height:68px!important;font-size:9px!important;padding:2px!important}
- #ped button+button{height:88px!important}
- #ped button svg{width:29px!important;height:29px!important}
- #map{top:6px!important;right:7px!important;width:72px!important;height:72px!important}
- #hud{top:7px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;padding:4px 7px!important;font-size:9px!important;max-width:48%;line-height:1.25!important}
- #v{font-size:19px!important}
- #msg{top:46%!important;font-size:11px!important;padding:5px 7px!important}
- #info{font-size:11px!important;line-height:1.5!important}
-}
-@media (orientation:landscape) and (max-height:500px){
- #top{left:6px!important;gap:5px!important}
- #top button{width:52px!important;min-width:52px!important;height:49px!important;font-size:9px!important;padding:2px!important}
- #top button svg{width:26px!important;height:26px!important}
- #top button .emoji{font-size:20px!important;line-height:20px!important}
- #top [data-t=rev]{left:auto!important;right:7px!important;width:52px!important;min-width:52px!important;height:84px!important}
- #wheel{width:94px!important;height:94px!important;left:8px!important;bottom:8px!important}
- #ped{right:7px!important;bottom:7px!important;gap:6px!important}
- #ped button{width:56px!important;height:70px!important;font-size:10px!important}
- #ped button+button{height:90px!important}
- #ped button svg{width:30px!important;height:30px!important}
- #map{width:76px!important;height:76px!important;top:6px!important;right:7px!important}
- #hud{bottom:6px!important;padding:4px 7px!important;font-size:10px!important}
- #v{font-size:20px!important}
-}
 </style>
 </head>
 <body>
