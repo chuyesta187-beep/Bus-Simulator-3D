@@ -93,7 +93,7 @@ button,#wheel,#map{touch-action:none;-webkit-touch-callout:none;-webkit-tap-high
 <div id="wheel" aria-label="Volante"></div>
 <div id="top"><button data-t="door"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" rx="3" fill="#223" stroke="#111" stroke-width="2"/><g class="hi"><rect x="8" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="hd"><rect x="20" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="oj" style="transform-origin:20px 15px" fill="#111"><circle cx="14" cy="15" r="2.2"/><circle cx="26" cy="15" r="2.2"/></g><path d="M15 25q5 5 10 0" fill="none" stroke="#111" stroke-width="2"/></svg>Puertas</button><button data-t="cam"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 11l3-6h10l3 6" fill="#8fc6ff" stroke="#111" stroke-width="2"/><rect x="3" y="11" width="34" height="25" rx="5" fill="#8fc6ff" stroke="#111" stroke-width="2"/><circle cx="20" cy="24" r="10" fill="#223" stroke="#fff" stroke-width="2"/><g class="oj" style="transform-origin:20px 22px" fill="#fff"><circle cx="17" cy="22" r="2"/><circle cx="23" cy="22" r="2"/></g><path d="M16 27q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.5"/><circle class="fl" cx="33" cy="9" r="5" fill="#fff6a8"/></svg>Cámara</button><button data-t="clima"><span class="emoji">🌦️</span>Clima</button><button data-t="luces"><span class="emoji">💡</span>Luces</button><button data-t="bocina"><span class="emoji">📣</span>Bocina</button><button data-t="rev"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="29" width="26" height="9" rx="3" fill="#777" stroke="#111" stroke-width="2"/><g class="pa"><path d="M20 30V17" stroke="#ddd" stroke-width="5"/><circle cx="20" cy="13" r="11" fill="#c9a6ff" stroke="#111" stroke-width="2"/><g class="oj" style="transform-origin:20px 11px" fill="#111"><circle cx="16" cy="11" r="2.2"/><circle cx="24" cy="11" r="2.2"/></g><path d="M16 17q4 3 8 0" fill="none" stroke="#111" stroke-width="2"/></g></svg>D / R</button></div>
 <div id="ped"><button data-k="ArrowDown"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 2h16l10 10v16L28 38H12L2 28V12z" fill="#e8352a" stroke="#fff" stroke-width="2"/><g class="oj" style="transform-origin:20px 12px" fill="#111"><circle cx="14" cy="12" r="2.2"/><circle cx="26" cy="12" r="2.2"/></g><text x="20" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PARE</text></svg>Freno</button><button data-k="ArrowUp"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="co"><path class="fu" d="M15 30q5 14 10 0z" fill="#ff7a1a"/><path d="M13 22l-7 10h9zM27 22l7 10h-9z" fill="#e8352a" stroke="#111" stroke-width="2"/><path d="M20 1q12 10 7 30H13Q8 11 20 1z" fill="#ffc400" stroke="#111" stroke-width="2"/><g class="oj" style="transform-origin:20px 15px" fill="#111"><circle cx="17" cy="15" r="2.2"/><circle cx="23" cy="15" r="2.2"/></g><path d="M16 21q4 6 8 0z" fill="#7a1f2b"/></g></svg>Gas</button></div>
-<div id="ini"><h1>Ruta 26</h1><div>Para en cada paradero (zona amarilla), abre las puertas<br>y respeta los semáforos. Frena suave.<br><br>Gira el volante con el dedo. Teclado: flechas, P, C, R</div><button id="go" type="button" onclick="iniciarRecorrido(event)" ontouchend="iniciarRecorrido(event)">▶️ ARRANCAR RECORRIDO</button></div></div>
+<div id="ini"><h1>El Santuario 3D</h1><div>Recorre el pueblo, recoge pasajeros en los paraderos amarillos,<br>abre las puertas y respeta los semáforos. Frena suave.<br><br>Gira el volante con el dedo. Teclado: flechas, P, C, R</div><button id="go" type="button" onclick="iniciarRecorrido(event)" ontouchend="iniciarRecorrido(event)">▶️ ARRANCAR RECORRIDO</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=THREE,$=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a);
@@ -151,11 +151,11 @@ function pasos(dt){for(let i=walk.length;i--;){const w=walk[i],p=w.g.position,dx
 if(d<.25){sc.remove(w.g);walk.splice(i,1);continue}
 const s=Math.min(d,Math.max(2.2,d*1.4)*dt);p.x+=dx/d*s;p.z+=dz/d*s;w.g.rotation.y=Math.atan2(dx,dz);
 w.g.userData.legs.forEach((l,j)=>l.rotation.x=Math.sin(w.t*10+j*Math.PI)*.6)}}
-const stops=[.09,.27,.45,.64,.83].map((u,i)=>{const s=u*LEN,z=at(s,3),c=at(s,7);
+const stops=[.06,.18,.30,.42,.54,.66,.78,.90].map((u,i)=>{const s=u*LEN,z=at(s,3),c=at(s,7);
 const m=box(4,.02,14,mat(0xffc400,{transparent:true,opacity:.35}),z.x,.07,z.z);m.rotation.y=z.h;
 const g=new T.Group();g.position.set(c.x,0,c.z);g.rotation.y=c.h;sc.add(g);
 box(1.6,.15,5,0x23636b,0,2.7,0,g);for(const k of[-2.3,2.3])box(.15,2.7,.15,0x444444,-.6,1.35,k,g);box(.1,1.7,4.6,mat(0xaaddee,{transparent:true,opacity:.45}),-.7,1.3,0,g);
-return{s,nom:['Parque','Mercado','Estadio','Hospital','Terminal'][i],gente:[]}});
+return{s,nom:['Parque Principal','Plaza de Mercado','Puente Centenario','Hospital San Juan de Dios','Terminal TransOriente','Parque La Judea','Casa Loma','Polideportivo'][i],gente:[]}});
 function fill(st){while(st.gente.length<3+Math.random()*4){const p=at(st.s+rnd(-4,4),rnd(5.9,7));st.gente.push(person(p.x,p.z))}}
 
 // Lugares reconocibles junto a cada parada: no son solo marquesinas repetidas.
@@ -182,13 +182,47 @@ function landmark(st,i){
   for(let y=2;y<9;y+=2.2)for(let x of[-6,0,6])box(2,1.1,.12,0x73b9d0,x,y,6.6,g);
   box(1.2,5,.3,0xd93636,0,8,6.8,g);box(4.5,1.2,.3,0xd93636,0,8,6.82,g);
   box(5,.5,2,0x3b82a0,0,.3,8,g);
- }else{ // Terminal: andenes y cubierta
+ }else if(i===4){ // Terminal TransOriente: andenes, cubierta y bahías
   box(22,.35,15,0x777e87,0,.15,0,g);box(22,.4,16,0x245a7a,0,5,0,g);
   for(let x of[-9,-3,3,9])box(.35,5,.35,0x555d66,x,2.5,0,g);
   for(let x of[-7,0,7]){box(4,.08,5,0xdddddd,x,.4,7,g);box(3,.18,.3,0xffc400,x,1,7,g)}
+  box(12,.7,.3,0xffc400,0,3.8,8.1,g);
+ }else if(i===5){ // Parque La Judea: plazoleta y teatrino
+  box(23,.14,22,0x579653,0,-.01,0,g);
+  box(11,.12,7,0xc9b99a,0,.13,2,g);
+  box(12,.35,1.1,0x555b62,0,1.7,-7,g);
+  box(12,.16,.5,0x33383e,0,2.5,-7,g);
+  for(const x of[-8,8]){tree(x,-7);tree(x,7)}
+  for(let x=-4;x<=4;x+=2)box(1.2,.18,.45,0x75462a,x,.65,5,g);
+ }else if(i===6){ // Casa Loma: casas en ladera y vía de acceso
+  const hill=new T.Mesh(new T.CylinderGeometry(12,17,7,7),mat(0x62834d));hill.position.set(0,3,-1);g.add(hill);
+  for(let j=0;j<7;j++){const x=-8+(j%4)*5,z=-6+Math.floor(j/4)*8;
+   box(3.6,3.2,3.6,[0xd8c5a6,0xb96f52,0xe2dfd1][j%3],x,6.1,z,g);
+   box(4,.45,4,0x914b36,x,7.8,z,g);
+   box(.65,1.3,.12,0x5b4031,x,5.45,z+1.86,g);
+  }
+  for(const x of[-10,10])tree(x,7);
+ }else{ // Polideportivo municipal: cancha y graderías
+  box(24,.25,22,0x8a969d,0,.1,0,g);
+  box(17,.08,12,0x3c9950,0,.28,0,g);
+  box(.12,.04,11,0xffffff,0,.34,0,g);box(16,.04,.12,0xffffff,0,.34,0,g);
+  for(const x of[-8.5,8.5]){box(.3,1.2,.3,0xeeeeee,x,.9,0,g);box(2,.12,1.2,0xffffff,x,.5,0,g)}
+  for(let z=-8;z<=8;z+=2)box(16,.28,.7,0x52616c,0,.55,z,g);
  }
 }
 stops.forEach((st,i)=>landmark(st,i));
+// Señales urbanas para identificar sectores del municipio durante el recorrido.
+function districtSign(u,label,side=1){
+ const p=at(u*LEN,side*13),g=new T.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.h;sc.add(g);
+ box(.16,2.4,.16,0x454b50,0,1.2,0,g);
+ box(5.2,1.05,.16,0x174b68,0,2.55,0,g);
+ const cv=document.createElement('canvas');cv.width=512;cv.height=112;const cx=cv.getContext('2d');
+ cx.fillStyle='#174b68';cx.fillRect(0,0,512,112);cx.fillStyle='#ffc400';cx.fillRect(0,0,12,112);
+ cx.fillStyle='#fff';cx.font='bold 40px sans-serif';cx.textAlign='center';cx.fillText(label,264,70);
+ const panel=new T.Mesh(new T.PlaneGeometry(5.05,.92),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),side:T.DoubleSide}));
+ panel.position.set(0,2.55,.095);g.add(panel);
+}
+[['Camilo Torres',.025],['Cristo Rey',.14],['El Calvario',.25],['El Diamante',.37],['La Judea',.64],['Casa Loma',.77],['La Chapa',.86],['El Nogal - Primavera',.95]].forEach((v,i)=>districtSign(v[1],v[0],i%2?1:-1));
 stops.forEach(fill);
 // Semáforos
 const lights=[.05,.18,.36,.54,.74,.92].map((u,i)=>{const s=u*LEN,p=at(s,6),l=at(s,2.75);box(.2,5,.2,0x333333,p.x,2.5,p.z);box(.6,1.7,.6,0x111111,p.x,5.3,p.z);
@@ -297,8 +331,17 @@ tg.fillStyle='#fff';tg.font='bold 34px sans-serif';tg.textAlign='center';tg.fill
 tg.font='bold 44px sans-serif';tg.fillStyle=rev>0?'#22e05a':'#ff6b5e';tg.fillText(rev>0?'D':'R',150,58);
 tg.fillStyle='#fff';tg.font='16px sans-serif';tg.fillText('Pasajeros '+pax,200,30);tg.fillText(abierta?'Puertas ⚠':'Puertas ✓',200,62);ttx.needsUpdate=true}
 cab.visible=false;
-const cars=[];for(let i=0;i<30;i++){const g=new T.Group(),c=mat([0xc8342c,0xeeeeee,0x222222,0xf2b600,0x7a8791][i%5],{metalness:.4,roughness:.35});
-box(1.8,.65,4.2,c,0,.7,0,g);box(1.65,.6,2.1,glass,0,1.3,-.2,g);box(1.7,.1,1.8,c,0,1.65,-.2,g);wheels(g,.85,[1.35,-1.35],.36);sc.add(g);cars.push({g,s:i*LEN/30,v:rnd(7,11)})}
+const cars=[];for(let i=0;i<42;i++){const g=new T.Group(),c=mat([0xc8342c,0xeeeeee,0x222222,0xf2b600,0x7a8791][i%5],{metalness:.4,roughness:.35});
+box(1.8,.65,4.2,c,0,.7,0,g);box(1.65,.6,2.1,glass,0,1.3,-.2,g);box(1.7,.1,1.8,c,0,1.65,-.2,g);wheels(g,.85,[1.35,-1.35],.36);sc.add(g);cars.push({g,s:i*LEN/42,v:rnd(7,11)})}
+// Buses de tráfico intermunicipal y urbanos que circulan por el mismo circuito.
+const trafficBuses=[];
+for(let i=0;i<5;i++){
+ const g=new T.Group(),paintBus=mat([0x1767a5,0xe9e9e4,0xd7a52d,0x2e785d,0xb84435][i],{metalness:.28,roughness:.42});
+ box(2.35,1.15,7.8,paintBus,0,1.25,0,g);box(2.18,1.1,5.6,glass,0,2.25,-.15,g);
+ box(2.3,.18,7.5,0xf1f1ec,0,2.85,0,g);box(2.38,.22,7.9,0x20252b,0,.62,0,g);
+ for(const z of[-2.9,-1.1,.7,2.5])box(2.2,.9,.12,paintBus,0,2.25,z,g);
+ wheels(g,1.2,[2.5,-2.5],.48);sc.add(g);trafficBuses.push({g,s:(i+.4)*LEN/5,v:rnd(5.5,8.5)});
+}
 // Estado
 const b={x:0,z:0,h:0,v:0,st:0,s:30};Object.assign(b,at(30,2.75));
 let servido=-1,abierta=false,rev=1,vista=0,pax=0,plata=0,conf=100,next=0,tm=0,cola=0,hit=0,msgT=0,run=false,snd;
@@ -368,12 +411,12 @@ if(Math.abs(lat)>9){const k=lat-Math.sign(lat)*9;b.x-=q.rx*k;b.z-=q.rz*k;b.v=0}
 for(const l of lights){l.t=(l.t+dt)%21;l.c=l.t<10?2:l.t<13?1:0;l.bulbs.forEach((m,k)=>m.material.emissiveIntensity=k==l.c?1:.04);
 if(l.c==0&&prev<l.s&&s>=l.s&&s-prev<5){plata-=5000;say('Pasaste en rojo: multa de $5.000')}}
 hit-=dt;pasos(dt);
-for(const c of cars){c.s=(c.s-c.v*dt+LEN)%LEN;const p=at(c.s,-2.75);c.g.position.set(p.x,0,p.z);c.g.rotation.y=p.h+Math.PI;
+for(const c of [...cars,...trafficBuses]){c.s=(c.s-c.v*dt+LEN)%LEN;const p=at(c.s,-2.75);c.g.position.set(p.x,0,p.z);c.g.rotation.y=p.h+Math.PI;
 const dx=p.x-b.x,dz=p.z-b.z,f=dx*Math.sin(b.h)+dz*Math.cos(b.h),r=dx*Math.cos(b.h)-dz*Math.sin(b.h);
-if(Math.abs(f)<7.2&&Math.abs(r)<2.2&&hit<0){hit=3;b.v=0;conf=Math.max(0,conf-30);plata-=10000;say('¡Choque! Reparación: $10.000')}}
+if(Math.abs(f)<7.2&&Math.abs(r)<2.6&&hit<0){hit=3;b.v=0;conf=Math.max(0,conf-30);plata-=10000;say('¡Choque! Reparación: $10.000')}}
 const st=stops[next];
 if(cola&&abierta){tm+=dt;if(tm>.6){tm=0;cola--;andar(st.gente.pop(),puerta(1.4));pax++;plata+=3200;
-if(!cola){next=(next+1)%stops.length;fill(stops[(next+3)%5]);say('Listo. Cierra puertas. Sigue: '+stops[next].nom,4)}}}
+if(!cola){next=(next+1)%stops.length;fill(stops[(next+3)%stops.length]);say('Listo. Cierra puertas. Sigue: '+stops[next].nom,4)}}}
 doors.forEach(d=>d.position.z+=(d.userData.z-(abierta?1.2:0)-d.position.z)*Math.min(1,dt*5));
 if(snd){snd.o.frequency.setTargetAtTime(48+sp*4.2+(gas?17:0),snd.a.currentTime,.08);snd.f.frequency.setTargetAtTime(150+sp*24+(gas?180:0),snd.a.currentTime,.1);snd.g.gain.setTargetAtTime(run?.018+Math.min(sp/22,.045)+(gas?.018:0):0,snd.a.currentTime,.12)}
 if((msgT-=dt)<0)$('msg').textContent='';
@@ -387,7 +430,7 @@ for(const[c,w]of[['#000',9],['#8b929a',6]]){mx.strokeStyle=c;mx.lineWidth=w;mx.b
 mx.strokeStyle='#ffc400';mx.lineWidth=3;mx.beginPath();camino((x,z)=>mx.lineTo(X(x),Z(z)));mx.stroke();
 stops.forEach(t=>pt(at(t.s),'#fff',3));
 for(const l of lights)pt(at(l.s,9),['#ff3b30','#ffc400','#22e05a'][l.c],2.5);
-for(const c of cars)pt(c.g.position,'#e8352a',2);
+for(const c of cars)pt(c.g.position,'#e8352a',2);for(const c of trafficBuses)pt(c.g.position,'#ffc400',2.8);
 const pn=at(n.s),lim=v=>Math.max(7,Math.min(103,v));mp(lim(X(pn.x)),lim(Z(pn.z)),'#ffc400',6);
 mx.save();mx.translate(55,55);mx.rotate(Math.atan2(Math.cos(b.h),-Math.sin(b.h)));mx.fillStyle='#3da5ff';mx.strokeStyle='#fff';mx.lineWidth=1.5;mx.beginPath();mx.moveTo(8,0);mx.lineTo(-5,5);mx.lineTo(-5,-5);mx.closePath();mx.fill();mx.stroke();mx.restore()}
 let last=0;
