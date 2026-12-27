@@ -1,120 +1,132 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bus Simulator 3D</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101923;color:#fff;font-family:system-ui,Arial}#game{position:fixed;inset:0;width:100%;height:100%;display:block;background:#87b9d4}
-#top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.panel{background:#101b28dd;border:1px solid #ffffff24;border-radius:13px;padding:9px 12px;box-shadow:0 5px 20px #0004}.stat{font-size:12px;color:#b9c9d8}.big{font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}
-#mapbox{position:fixed;right:10px;top:78px;width:156px;height:156px;background:#101b28eF;border:1px solid #ffffff35;border-radius:15px;padding:7px}#map{width:100%;height:100%}
-#mission{position:fixed;left:10px;top:78px;max-width:190px;font-size:12px;line-height:1.35}
-#controls{position:fixed;left:0;right:0;bottom:14px;display:flex;justify-content:space-between;align-items:end;padding:0 14px;gap:10px;pointer-events:none}
-.group{display:flex;gap:9px;align-items:end;pointer-events:auto}.btn{border:1px solid #ffffff35;background:#101b28df;color:white;border-radius:15px;min-width:58px;min-height:56px;padding:8px;font-weight:800;touch-action:none;box-shadow:0 5px 15px #0005}.btn:active,.btn.active{background:#1678d1}.pedal{min-width:68px;height:72px}.gas{background:#087a54eF}.brake{background:#b73b39ef}.label{display:block;font-size:10px;font-weight:600;color:#c9d6e2}
-#toast{position:fixed;left:50%;top:48%;transform:translate(-50%,-50%);background:#101b28ed;padding:13px 20px;border-radius:14px;border:1px solid #ffffff33;font-weight:800;text-align:center;display:none;max-width:85%}
-#start{position:fixed;inset:0;background:linear-gradient(#10202dcc,#07111fee);display:grid;place-items:center;padding:22px};z-index:30;overflow-y:auto.startcard{max-width:420px;width:100%;background:#17283a;border:1px solid #ffffff2a;border-radius:22px;padding:24px;text-align:center;box-shadow:0 18px 60px #0008}.startcard h1{font-size:27px;margin:4px 0 8px}.startcard p{color:#c5d4e0;font-size:14px;line-height:1.5}.primary{background:#087bd1;border:0;border-radius:13px;color:#fff;font-weight:900;padding:14px 25px;font-size:16px;width:100%;margin-top:10px}
-@media(max-width:600px){#mapbox{width:124px;height:124px;top:83px}#mission{max-width:145px;font-size:11px}.panel{padding:7px 9px}.big{font-size:18px}.btn{min-width:49px;min-height:52px}.pedal{min-width:59px;height:65px}}
-
-/* Diseño horizontal para móviles */
-@media (orientation:landscape) and (max-height:520px) {
-  #top{top:6px;left:8px;right:8px}
-  #mapbox{top:62px;right:8px;width:112px;height:112px}
-  #mission{top:62px;left:8px;max-width:165px}
-  #controls{bottom:7px;padding:0 10px}
-  .btn{min-height:44px;min-width:48px;padding:5px}
-  .pedal{height:54px;min-width:54px}
-  .label{font-size:9px}
-  .big{font-size:17px}
-}
-#rotateNotice{display:none;position:fixed;inset:0;z-index:20;background:#101b28f5;color:white;place-items:center;text-align:center;padding:25px}
-#rotateNotice .inner{max-width:280px;font-weight:800;font-size:20px}
-#rotateNotice span{display:block;font-size:48px;margin-bottom:12px}
-/* Adaptación para teléfonos en vertical y pantallas pequeñas */
-@media (max-width:600px) and (orientation:portrait) {
-  #rotateNotice{display:none!important}
-  #top{top:6px;left:6px;right:6px;gap:4px}
-  .panel{padding:5px 7px;border-radius:10px}
-  .stat{font-size:9px}
-  .big{font-size:14px}
-  #mission{top:62px;left:6px;right:104px;max-width:none;font-size:10px;padding:7px;line-height:1.25}
-  #mapbox{top:62px;right:6px;width:92px;height:92px;padding:4px;border-radius:10px}
-  #controls{bottom:7px;padding:0 7px;gap:5px;align-items:end}
-  .group{gap:5px}
-  .btn{min-width:40px;min-height:46px;padding:5px 4px;border-radius:11px;font-size:13px}
-  .pedal{min-width:46px;height:58px}
-  .label{font-size:8px}
-  #door,#camera{min-width:39px}
-  #start{padding:12px}
-  .startcard{padding:18px 16px;border-radius:17px;max-width:360px}
-  .startcard h1{font-size:22px}
-  .startcard p{font-size:12px;line-height:1.4;margin:8px 0}
-  .startcard>div{font-size:38px!important}
-  .primary{padding:12px;font-size:14px}
-}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#87b9d4;color:#fff;font-family:system-ui,Arial;touch-action:none}
+#view{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.panel{background:#101b28d9;border:1px solid #ffffff2a;border-radius:12px;padding:8px 11px;box-shadow:0 5px 18px #0004}
+#top{position:absolute;top:env(safe-area-inset-top,8px);left:8px;right:8px;display:flex;justify-content:space-between;gap:6px}
+.stat{font-size:10px;color:#bfd0df}.big{font-size:20px;font-weight:850;font-variant-numeric:tabular-nums}
+#mission{position:absolute;top:76px;left:8px;max-width:min(48vw,230px);font-size:12px;line-height:1.35}
+#mapbox{position:absolute;top:76px;right:8px;width:112px;height:112px;padding:5px;background:#101b28df;border:1px solid #ffffff35;border-radius:12px}
+#map{width:100%;height:100%}
+#controls{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:end;padding:0 10px;gap:7px;pointer-events:none}
+.group{display:flex;gap:6px;align-items:end;pointer-events:auto}
+.btn{border:1px solid #ffffff45;background:#101b28e8;color:white;border-radius:13px;min-width:48px;min-height:49px;padding:6px;font-weight:850;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 13px #0005}
+.btn:active,.btn.active{background:#1678d1}.pedal{min-width:58px;height:65px}.gas{background:#087a54ef}.brake{background:#b73b39ef}.label{display:block;font-size:9px;font-weight:650;color:#d2deea}
+#toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:#101b28ed;padding:12px 18px;border-radius:13px;border:1px solid #ffffff33;font-weight:800;text-align:center;display:none;max-width:85%;font-size:14px}
+#start{position:fixed;z-index:10;inset:0;background:linear-gradient(#10202dce,#07111ff2);display:grid;place-items:center;padding:18px;overflow:auto}
+.card{max-width:420px;width:100%;background:#17283a;border:1px solid #ffffff30;border-radius:20px;padding:22px;text-align:center;box-shadow:0 18px 60px #0008}
+.card h1{font-size:25px;margin:4px 0 8px}.card p{color:#c5d4e0;font-size:13px;line-height:1.45}.primary{background:#087bd1;border:0;border-radius:12px;color:#fff;font-weight:900;padding:14px 22px;font-size:16px;width:100%;margin-top:8px}
+#loading{font-size:12px;color:#c5d4e0;margin-top:8px}
+@media(max-width:600px){.panel{padding:6px 8px}.stat{font-size:9px}.big{font-size:16px}#mission{top:67px;font-size:10px;max-width:calc(100vw - 128px)}#mapbox{top:67px;width:94px;height:94px}.btn{min-width:39px;min-height:44px;padding:5px;border-radius:10px}.pedal{min-width:47px;height:57px}.label{font-size:8px}.group{gap:4px}#controls{padding:0 6px;bottom:calc(6px + env(safe-area-inset-bottom,0px))}.card{padding:18px 15px}.card h1{font-size:22px}.card p{font-size:12px}}
+@media(max-height:430px) and (orientation:landscape){#mission{top:60px}#mapbox{top:60px;width:82px;height:82px}#controls{bottom:5px}.btn{min-height:39px}.pedal{height:48px}.big{font-size:15px}}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
-<div id="rotateNotice"><div class="inner"><span>↻</span>Gira tu teléfono en horizontal para jugar</div></div>
-<div id="top">
- <div class="panel"><div class="stat">VELOCIDAD</div><div class="big"><span id="speed">0</span> <small style="font-size:11px">KM/H</small></div></div>
- <div class="panel"><div class="stat">RUTA URBANA 26</div><div class="big" id="progress">0 / 8</div></div>
- <div class="panel"><div class="stat">ESTADO</div><div class="big" id="gear">D</div></div>
-</div>
-<div id="mission" class="panel"><b id="stopname">Terminal Central</b><br><span id="hint">Sigue la ruta y recoge pasajeros en las paradas.</span></div>
-<div id="mapbox"><canvas id="map" width="280" height="280"></canvas></div>
-<div id="controls">
- <div class="group">
-  <button class="btn" data-steer="-1">◀<span class="label">IZQ</span></button>
-  <button class="btn" data-steer="1">▶<span class="label">DER</span></button>
+<div id="view"></div>
+<div id="hud">
+ <div id="top">
+  <div class="panel"><div class="stat">VELOCIDAD</div><div class="big"><span id="speed">0</span> <small style="font-size:10px">KM/H</small></div></div>
+  <div class="panel"><div class="stat">RUTA URBANA</div><div class="big" id="progress">0 / 8</div></div>
+  <div class="panel"><div class="stat">MARCHA</div><div class="big" id="gear">D</div></div>
  </div>
- <div class="group">
-  <button class="btn" id="door">▣<span class="label">PUERTAS</span></button>
-  <button class="btn" id="camera">◉<span class="label">CÁMARA</span></button>
-  <button class="btn brake pedal" id="brake">Ⅱ<span class="label">FRENO</span></button>
-  <button class="btn gas pedal" id="gas">▲<span class="label">ACELERAR</span></button>
+ <div id="mission" class="panel"><b id="stopname">Parque Principal</b><br><span id="hint">Sigue la ruta y recoge pasajeros.</span></div>
+ <div id="mapbox"><canvas id="map" width="180" height="180"></canvas></div>
+ <div id="controls">
+  <div class="group"><button class="btn" data-steer="-1">◀<span class="label">IZQ</span></button><button class="btn" data-steer="1">▶<span class="label">DER</span></button></div>
+  <div class="group"><button class="btn" id="door">▣<span class="label">PUERTAS</span></button><button class="btn" id="camera">◉<span class="label">VISTA</span></button><button class="btn brake pedal" id="brake">Ⅱ<span class="label">FRENO</span></button><button class="btn gas pedal" id="gas">▲<span class="label">GAS</span></button></div>
  </div>
+ <div id="toast"></div>
 </div>
-<div id="toast"></div>
-<div id="start"><div class="startcard"><div style="font-size:46px">🚌</div><h1>BUS SIMULATOR 3D</h1><p>Conduce por una ciudad amplia con carreteras, cruces, tráfico y ocho paradas. Recoge pasajeros y completa la ruta urbana.</p><p><b>Controles:</b> usa las flechas para girar y los pedales para acelerar y frenar. Detente en cada parada y abre las puertas.</p><button class="primary" id="play">INICIAR RECORRIDO</button></div></div>
-<script>
-(()=> {
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),map=document.getElementById('map'),m=map.getContext('2d');
-let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
-function resize(){W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
-let speed=0,dist=0,lane=0,steer=0,throttle=0,braking=false,doors=false,started=false,cam=0,passed=0,toastTimer=0;
-const stops=[{d:520,n:'Parque Principal'},{d:1120,n:'Hospital Municipal'},{d:1780,n:'Universidad'},{d:2460,n:'Centro Comercial'},{d:3180,n:'Terminal Norte'},{d:3940,n:'Barrio Los Pinos'},{d:4720,n:'Mercado Central'},{d:5520,n:'Terminal Sur'}];
-let traffic=[];for(let i=0;i<13;i++)traffic.push({d:220+i*430,lane:(i%3-1)*.62,color:['#e7e8e8','#d23c35','#e5b43a','#2781b8','#252b33'][i%5],type:i%4===0?'bus':'car',speed:25+(i%5)*8});
-function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',1900)}
-function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
-function road(){let horizon=H*.34,shift=lane*W*.18;let topW=W*.16,bottomW=W*1.12;
-poly([[W/2-topW,horizon],[W/2+topW,horizon],[W/2+bottomW,H],[W/2-bottomW,H]],'#454c52');
-poly([[0,horizon],[W/2-topW,horizon],[W/2-bottomW,H],[0,H]],'#628b59');poly([[W/2+topW,horizon],[W,horizon],[W,H],[W/2+bottomW,H]],'#628b59');
-let edgeTop=topW,edgeBottom=bottomW;
-for(let side of [-1,1]){let x1=W/2+side*(topW+7),x2=W/2+side*(bottomW-9);ctx.strokeStyle='#e7e2cf';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x1,horizon);ctx.lineTo(x2,H);ctx.stroke()}
-for(let i=0;i<14;i++){let z=((i*110-dist*.8)%1540+1540)%1540/1540;let y=horizon+z*z*(H-horizon);let width=2+z*5;ctx.fillStyle='#f6e9a8';ctx.fillRect(W/2-width/2+shift,y,width,Math.max(2,z*22))}
-for(let side of [-1,1]){for(let i=0;i<11;i++){let z=((i*170-dist*.48+2500)%2500)/2500,y=horizon+z*z*(H-horizon),x=W/2+side*(topW+z*(bottomW-topW)+shift),sz=12+z*65;ctx.fillStyle=i%3?'#526e50':'#3e6549';ctx.fillRect(x-sz*.3,y-sz*.9,sz*.6,sz);ctx.fillStyle=['#d8c6a6','#aebdc2','#c5a68d'][i%3];ctx.fillRect(x-sz*.42,y-sz*1.9,sz*.84,sz);ctx.fillStyle='#293b48';for(let q=0;q<3;q++)ctx.fillRect(x-sz*.28+q*sz*.22,y-sz*1.7,sz*.1,sz*.13)}}
+<div id="start"><div class="card"><div style="font-size:44px">🚌</div><h1>BUS SIMULATOR 3D</h1><p>Conduce un autobús por una ciudad tridimensional. Hay edificios, calles, tráfico, cruces y ocho paradas.</p><p><b>Controles:</b> flechas para girar, GAS para acelerar y FRENO para detenerte. Abre las puertas al llegar a cada parada.</p><button class="primary" id="play">INICIAR RECORRIDO</button><div id="loading">Preparando ciudad 3D…</div></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const root=document.getElementById('view');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c5e4);scene.fog=new THREE.Fog(0x91c5e4,90,310);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,650);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe6f5ff,0x64744f,2.0));
+const sun=new THREE.DirectionalLight(0xfff2d8,2.1);sun.position.set(-35,65,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=70;sun.shadow.camera.bottom=-70;scene.add(sun);
+const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness});
+const grass=mat(0x648d56),asphalt=mat(0x343b43),sidewalk=mat(0xb9b8a9),lineMat=mat(0xf2e8c5),glass= new THREE.MeshStandardMaterial({color:0x9ed3e5,metalness:.15,roughness:.22}),dark=mat(0x17212a),rubber=mat(0x101418),white=mat(0xe9e9e2);
+const box=(w,h,d,material,x,y,z,parent=scene)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(520,620),grass);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.12,-245);ground.receiveShadow=true;scene.add(ground);
+box(19,.16,620,asphalt,0,0,-245);box(1.3,.22,620,sidewalk,-10.2,.02,-245);box(1.3,.22,620,sidewalk,10.2,.02,-245);
+for(let z=35;z>-550;z-=12){box(.16,.025,5,lineMat,0,.1,z-3)}
+for(const x of [-6.7,6.7]){box(.13,.03,620,lineMat,x,.11,-245)}
+// Cross streets, pavements and city blocks
+for(let z=-25;z>-570;z-=72){
+ box(105,.13,13,asphalt,0,-.005,z);
+ for(let x=-8;x<=8;x+=2.1)box(1.05,.035,.5,lineMat,x,.09,z);
+ box(105,.18,2.2,sidewalk,0,.03,z-8.1);box(105,.18,2.2,sidewalk,0,.03,z+8.1);
+ for(let side of [-1,1])for(let j=0;j<4;j++){
+  const x=side*(18+j*13+(Math.random()*3)),h=9+Math.random()*23,w=8+Math.random()*5,d=10+Math.random()*8;
+  const colors=[0xc8b9a2,0xb9c8c9,0xd5c5a8,0x9eaeb2,0xc2b4a9,0xd8d0bd];
+  const building=box(w,h,d,mat(colors[Math.floor(Math.random()*colors.length)]),x,h/2,z+(Math.random()-.5)*26);
+  box(w*.84,.35,.15,mat(0x6c9bad),x,h*.63,building.position.z-d/2-.09);
+  for(let floor=1;floor<Math.floor(h/3);floor++)for(let win=-1;win<=1;win++)box(.8,.85,.12,glass,x+win*2.2,floor*2.5+1,building.position.z-d/2-.12);
+ }
 }
-function drawVehicle(x,y,s,color,type){ctx.save();ctx.translate(x,y);ctx.scale(s,s);if(type==='bus'){ctx.fillStyle='#182d42';ctx.fillRect(-22,-68,44,72);ctx.fillStyle=color;ctx.fillRect(-20,-66,40,54);ctx.fillStyle='#9ac8db';ctx.fillRect(-16,-61,32,18);ctx.fillRect(-16,-37,32,17);ctx.fillStyle='#111';ctx.fillRect(-24,-53,5,18);ctx.fillRect(19,-53,5,18);ctx.fillStyle='#f5d66a';ctx.fillRect(-17, -9,8,4);ctx.fillRect(9,-9,8,4)}else{ctx.fillStyle='#151a20';ctx.fillRect(-15,-36,30,39);ctx.fillStyle=color;ctx.fillRect(-13,-34,26,32);ctx.fillStyle='#a9d4e4';ctx.fillRect(-10,-30,20,10);ctx.fillStyle='#f7df8a';ctx.fillRect(-11,-4,6,3);ctx.fillRect(5,-4,6,3)}ctx.restore()}
-function render(){ctx.clearRect(0,0,W,H);let sky=ctx.createLinearGradient(0,0,0,H*.4);sky.addColorStop(0,'#75b8dc');sky.addColorStop(1,'#d5e7e5');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.4);ctx.fillStyle='#f6e9bd';ctx.beginPath();ctx.arc(W*.78,H*.12,35,0,Math.PI*2);ctx.fill();road();
-let horizon=H*.34;traffic.forEach(t=>{let rel=t.d-dist;if(rel>-80&&rel<1250){let z=1-rel/1330,y=horizon+z*z*(H-horizon)*.91,x=W/2+(t.lane-lane*.28)*W*.48*z;drawVehicle(x,y,.2+z*1.05,t.color,t.type)}});
-let stop=stops[passed];if(stop){let rel=stop.d-dist;if(rel<1100&&rel>-60){let z=1-rel/1160,y=horizon+z*z*(H-horizon)*.85,x=W/2+(W*.38+lane*8);ctx.fillStyle='#f3cf48';ctx.fillRect(x,y-26*z,Math.max(3,40*z),Math.max(2,7*z));ctx.fillStyle='#152536';ctx.font='bold '+Math.max(8,12*z)+'px Arial';ctx.fillText('PARADA',x-10*z,y-31*z)}}
-drawVehicle(W/2+lane*W*.11,H*.92,1.75,'#176eae','bus');
-if(cam){ctx.fillStyle='#101820aa';ctx.fillRect(0,H*.79,W,H*.21);ctx.fillStyle='#e8f1f4';ctx.font='bold 12px Arial';ctx.fillText('CÁMARA INTERIOR · CONDUCCIÓN URBANA',18,H*.84)}
-drawMap();
+// Street lamps
+for(let z=20;z>-570;z-=28)for(let side of [-1,1]){
+ const x=side*11.5;box(.18,5,.18,dark,x,2.5,z);box(1.5,.13,.16,dark,x-side*.6,5,z);const bulb=new THREE.PointLight(0xffe7b5,.25,8);bulb.position.set(x-side*1.1,4.8,z);scene.add(bulb);
 }
-function drawMap(){m.clearRect(0,0,280,280);m.fillStyle='#d8e3d7';m.fillRect(0,0,280,280);m.strokeStyle='#9aafa1';m.lineWidth=12;for(let x=28;x<280;x+=56){m.beginPath();m.moveTo(x,0);m.lineTo(x,280);m.stroke()}for(let y=28;y<280;y+=56){m.beginPath();m.moveTo(0,y);m.lineTo(280,y);m.stroke()}m.strokeStyle='#f5f1d9';m.lineWidth=5;m.beginPath();m.moveTo(140,270);m.lineTo(140,12);m.stroke();m.strokeStyle='#1687d3';m.lineWidth=4;m.beginPath();m.moveTo(140,270);m.lineTo(140,15);m.stroke();for(let i=0;i<8;i++){let y=250-i*31;m.fillStyle=i<passed?'#21a36a':'#f0b83d';m.beginPath();m.arc(140,y,5,0,7);m.fill()}m.fillStyle='#102a3a';m.beginPath();m.arc(140,263,8,0,7);m.fill();m.fillStyle='white';m.font='bold 10px Arial';m.fillText('TÚ',133,266)}
-function update(dt){if(!started)return;let target=throttle?92:0;if(braking)target=0;speed+=(target-speed)*Math.min(1,dt*(braking?2.8:throttle?0.65:1.1));if(speed<.3)speed=0;dist+=speed/3.6*dt*4.0;lane+=steer*dt*1.3;lane=Math.max(-1.25,Math.min(1.25,lane));traffic.forEach(t=>{t.d+=t.speed/3.6*dt*2.2;if(t.d<dist-100)t.d=dist+1200+Math.random()*900;let gap=t.d-dist;if(gap>0&&gap<55&&Math.abs(t.lane-lane)<.42&&speed>t.speed+10){speed=Math.max(t.speed,speed-22*dt);}});
-let s=stops[passed];if(s){let gap=s.d-dist;if(gap<65&&gap>-25&&speed<5){document.getElementById('hint').textContent='Abre las puertas para recoger pasajeros.';if(doors){passed++;doors=false;toast('Pasajeros a bordo · Parada completada');document.getElementById('progress').textContent=passed+' / 8';if(passed===8)toast('¡Ruta completada! Excelente conducción.')} }else if(gap>0){document.getElementById('hint').textContent='Próxima parada en '+Math.max(0,Math.round(gap))+' m · Reduce la velocidad.'}else{document.getElementById('hint').textContent='Te pasaste de la parada. Continúa con cuidado.'}}
-document.getElementById('speed').textContent=Math.round(speed);document.getElementById('stopname').textContent=passed<8?stops[passed].n:'Ruta completada';}
-let last=performance.now();function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-document.getElementById('play').onclick=()=>{started=true;document.getElementById('start').style.display='none';if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});};
-document.querySelectorAll('[data-steer]').forEach(b=>{let v=+b.dataset.steer;b.addEventListener('pointerdown',e=>{e.preventDefault();steer=v;b.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{steer=0;b.classList.remove('active')}))});
-function hold(id,fn){let b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();fn(true);b.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{fn(false);b.classList.remove('active')}))}
+function makeBus(){
+ const g=new THREE.Group();scene.add(g);
+ box(3.35,1.15,8.3,mat(0x0875b9),0,1.55,0,g);
+ box(3.22,1.35,5.8,mat(0x0b83c9),0,2.78,.5,g);
+ box(3.25,.65,1.3,mat(0x075b91),0,3.72,-2.5,g);
+ // windshield and side windows
+ box(2.65,.95,.08,glass,0,2.9,-2.43,g);
+ for(const side of [-1,1]){for(let z=-1.55;z<2.3;z+=1.25)box(.06,.82,.95,glass,side*1.63,2.95,z,g);box(.08,.65,5.5,mat(0x075783),side*1.69,1.65,.3,g)}
+ // front bumper, headlights, mirrors
+ box(3.25,.28,.25,dark,0,1.05,-4.12,g);for(const x of [-1.15,1.15])box(.48,.25,.12,mat(0xffefb0),x,1.55,-4.18,g);
+ for(const side of [-1,1]){box(.12,.75,.12,dark,side*1.8,3.1,-2.1,g);box(.4,.25,.25,dark,side*1.95,3.35,-2.1,g)}
+ for(const x of [-1.78,1.78])for(const z of [-2.6,2.6]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.28,16),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.72,z);wheel.castShadow=true;g.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.3,12),mat(0x9aa5ad));hub.rotation.z=Math.PI/2;hub.position.copy(wheel.position);g.add(hub)}
+ const destination=new THREE.Group();destination.position.set(0,0,0);g.add(destination);return g;
+}
+const bus=makeBus();bus.position.set(0,0,6);
+function makeCar(color,isBus=false){
+ const g=new THREE.Group();const body=mat(color);box(isBus?2.8:1.9,isBus?1.35:.8,isBus?6.3:3.5,body,0,isBus?1.25:.85,0,g);box(isBus?2.65:1.55,isBus?.95:.65,isBus?3.8:2.1,glass,0,isBus?2.25:1.45,-.2,g);
+ for(const x of [-1,1])for(const z of [-1.15,1.15]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.18,12),rubber);w.rotation.z=Math.PI/2;w.position.set(x*(isBus?1.45:1),.45,z*(isBus?2.2:1.25));g.add(w)}
+ for(const x of [-.58,.58])box(.35,.18,.08,mat(0xffedb0),x,.95,-(isBus?3.16:1.78),g);
+ return g;
+}
+const traffic=[];for(let i=0;i<16;i++){const obj=makeCar([0xd43f37,0xe3b43b,0x2879b7,0xe5e7e8,0x303944,0x2d8b65][i%6],i%5===0);obj.position.set([-5.3,-2.7,2.7,5.3][i%4],0,-25-i*31);scene.add(obj);traffic.push({obj,z:obj.position.z,lane:obj.position.x,speed:10+(i%6)*2})}
+const stopData=[['Parque Principal',-65],['Hospital Municipal',-135],['Universidad',-205],['Centro Comercial',-275],['Terminal Norte',-345],['Barrio Los Pinos',-415],['Mercado Central',-485],['Terminal Sur',-555]];
+const stopObjects=[];
+for(const [name,z] of stopData){const g=new THREE.Group();g.position.set(8.3,0,z);scene.add(g);box(3.4,.18,8,mat(0x555d62),0,.12,0,g);box(.15,3,.15,dark,-1.25,1.6,-2.4,g);box(2.6,.16,.16,mat(0x1778b9),0,3,-2.4,g);box(2.4,1.1,.12,mat(0x166ca6),0,2.35,-2.4,g);box(2.1,.8,.08,glass,0,2.35,-2.32,g);box(3,.15,.5,mat(0x38454a),0,.75,.5,g);stopObjects.push(g)}
+let speed=0,travel=0,lane=0,steer=0,throttle=0,braking=false,doors=false,started=false,viewMode=0,passed=0,toastTimer=0,last=performance.now();
+const $=id=>document.getElementById(id);
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',1900)}
+function drawMap(){const c=$('map'),x=c.getContext('2d');x.clearRect(0,0,180,180);x.fillStyle='#dce6d7';x.fillRect(0,0,180,180);x.fillStyle='#545e63';x.fillRect(76,0,28,180);for(let i=0;i<8;i++){x.fillStyle=i<passed?'#28a36b':'#f0b83d';x.beginPath();x.arc(90,12+i*22,4,0,7);x.fill()}x.fillStyle='#147ac0';x.beginPath();x.arc(90,Math.min(168,Math.max(10,10+travel/70)),6,0,7);x.fill()}
+function update(dt){
+ if(started){const target=throttle?68:0;speed+=(target-speed)*Math.min(1,dt*(braking?3:throttle?.48:.9));if(braking)speed=Math.max(0,speed-35*dt);if(speed<.2)speed=0;
+ travel+=speed/3.6*dt*2.2;lane+=steer*dt*5.2;lane=THREE.MathUtils.clamp(lane,-5.6,5.6);bus.position.x=THREE.MathUtils.damp(bus.position.x,lane,.12,dt);
+ traffic.forEach(t=>{t.obj.position.z+=t.speed*dt;if(t.obj.position.z>bus.position.z+30)t.obj.position.z=-590-Math.random()*80});
+ const next=stopData[passed];if(next){const gap=Math.abs(next[1]-( -travel));$('stopname').textContent=next[0];if(gap<9&&speed<3){$('hint').textContent='Autobús detenido. Abre las puertas para recoger pasajeros.';if(doors){passed++;doors=false;$('progress').textContent=passed+' / 8';toast('Parada completada · Pasajeros a bordo');}}else $('hint').textContent='Próxima parada · '+Math.round(gap)+' m · Reduce la velocidad';}
+ $('speed').textContent=Math.round(speed);drawMap();
+ }
+ const target=new THREE.Vector3(bus.position.x*.35,viewMode?3.8:6.6,viewMode?1.8:15.5);
+ camera.position.lerp(target,Math.min(1,dt*3.5));camera.lookAt(bus.position.x*.22,viewMode?2.3:1.7,-9);
+ renderer.render(scene,camera);
+}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function resize(){camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?76:66;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);resize();
+$('loading').textContent='Ciudad 3D lista. Toca iniciar para conducir.';
+$('play').onclick=()=>{started=true;$('start').style.display='none';};
+document.querySelectorAll('[data-steer]').forEach(b=>{const val=Number(b.dataset.steer);b.addEventListener('pointerdown',e=>{e.preventDefault();steer=val;b.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{steer=0;b.classList.remove('active')}))});
+function hold(id,fn){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();fn(true);b.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{fn(false);b.classList.remove('active')}))}
 hold('gas',v=>throttle=v);hold('brake',v=>braking=v);
-document.getElementById('door').onclick=()=>{if(speed<3){doors=!doors;toast(doors?'Puertas abiertas':'Puertas cerradas')}else toast('Detente antes de abrir las puertas')};
-document.getElementById('camera').onclick=()=>{cam=1-cam;toast(cam?'Cámara interior':'Cámara exterior')};
-addEventListener('keydown',e=>{if(e.key==='ArrowLeft')steer=-1;if(e.key==='ArrowRight')steer=1;if(e.key==='ArrowUp')throttle=1;if(e.key==='ArrowDown'||e.key===' ')braking=true;if(e.key.toLowerCase()==='p')document.getElementById('door').click()});
-addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')steer=0;if(e.key==='ArrowUp')throttle=0;if(e.key==='ArrowDown'||e.key===' ')braking=false});
-})();
+$('door').onclick=()=>{if(speed<2){doors=!doors;toast(doors?'Puertas abiertas':'Puertas cerradas')}else toast('Detente para abrir las puertas')};
+$('camera').onclick=()=>{viewMode=1-viewMode;toast(viewMode?'Cámara cercana':'Cámara exterior')};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')steer=-1;if(e.key==='ArrowRight'||e.key==='d')steer=1;if(e.key==='ArrowUp'||e.key==='w')throttle=1;if(e.key==='ArrowDown'||e.key==='s'||e.key===' ')braking=true;if(e.key.toLowerCase()==='p')$('door').click()});
+addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))steer=0;if(['ArrowUp','w'].includes(e.key))throttle=0;if(['ArrowDown','s',' '].includes(e.key))braking=false});
 </script>
 </body></html>
