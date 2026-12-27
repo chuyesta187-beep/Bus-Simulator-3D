@@ -140,7 +140,7 @@ function fill(st){while(st.gente.length<3+Math.random()*4){const p=at(st.s+rnd(-
 // Lugares reconocibles junto a cada parada: no son solo marquesinas repetidas.
 function landmark(st,i){
  const p=at(st.s,-15),g=new T.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.h;sc.add(g);
- const tree=(x,z)=>{cyl(.22,.3,2.2,0x68452c,x,1.1,z,g);const crown=new T.Mesh(new T.IcosahedronGeometry(1.35,1),mat(0x328044,{flatShading:true}));crown.position.set(x,2.7,z);crown.castShadow=true;g.add(crown)};
+ const tree=(x,z)=>{const trunk=new T.Mesh(new T.CylinderGeometry(.22,.3,2.2,8),mat(0x68452c));trunk.position.set(x,1.1,z);trunk.castShadow=true;g.add(trunk);const crown=new T.Mesh(new T.IcosahedronGeometry(1.35,1),mat(0x328044,{flatShading:true}));crown.position.set(x,2.7,z);crown.castShadow=true;g.add(crown)};
  if(i===0){ // Parque: césped, senderos, bancos y árboles
   box(24,.12,24,0x4c9b50,0,-.01,0,g);
   box(2,.08,22,0xd8c79a,0,.08,0,g);box(22,.08,2,0xd8c79a,0,.09,0,g);
