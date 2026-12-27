@@ -37,13 +37,17 @@ button.on,#go{background:var(--a);color:#15191e}
 #ped button.on{filter:brightness(1.5);transform:translateY(4px);box-shadow:0 2px 0 #111;color:#fff}
 #top button,#ped button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #top button{height:54px;min-width:62px;width:auto;padding:0 9px;font-size:11px} #top{gap:5px;max-width:98vw;flex-wrap:wrap;justify-content:center}
+.emoji{display:block;font-size:27px;line-height:30px;animation:emojiMove 1.3s ease-in-out infinite;filter:drop-shadow(0 2px 2px #0008)}
+#ini{z-index:1000;pointer-events:auto}
+#go{position:relative;z-index:1001;min-height:66px;min-width:240px;padding:12px 22px;touch-action:manipulation;cursor:pointer;pointer-events:auto;box-shadow:0 5px 0 #8d6800}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 #8d6800}
 button svg{width:40px;height:40px;overflow:visible;pointer-events:none;animation:flota 2s ease-in-out infinite}
 .oj{animation:parpa 3.5s infinite;transform-origin:20px 16px}
 .fl{animation:brillo 1.6s infinite}.vi{animation:viento .5s linear infinite}
 .gi{transform-origin:35px 29px;animation:gira 3s linear infinite}
 .hi,.hd{transition:transform .3s}.abierta .hi{transform:translateX(-7px)}.abierta .hd{transform:translateX(7px)}
 button:active svg,button.on svg{animation:salta .3s infinite alternate}
-@keyframes flota{50%{transform:translateY(-3px)}}
+@keyframes emojiMove{0%,100%{transform:translateY(0) rotate(-7deg) scale(1)}50%{transform:translateY(-5px) rotate(8deg) scale(1.12)}}\n@keyframes flota{50%{transform:translateY(-3px)}}
 @keyframes salta{to{transform:scale(1.18) rotate(8deg)}}
 @keyframes parpa{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes brillo{50%{opacity:.15}}@keyframes viento{to{transform:translateX(-6px);opacity:0}}
@@ -70,9 +74,9 @@ button,#wheel,#map{touch-action:none;-webkit-touch-callout:none;-webkit-tap-high
 <div id="msg" class="p"></div>
 <div id="grande" hidden><canvas width="600" height="600"></canvas><div id="info"></div><button id="x" aria-label="Cerrar mapa">✕</button></div>
 <div id="wheel" aria-label="Volante"></div>
-<div id="top"><button data-t="door"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" rx="3" fill="#223" stroke="#111" stroke-width="2"/><g class="hi"><rect x="8" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="hd"><rect x="20" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="oj" style="transform-origin:20px 15px" fill="#111"><circle cx="14" cy="15" r="2.2"/><circle cx="26" cy="15" r="2.2"/></g><path d="M15 25q5 5 10 0" fill="none" stroke="#111" stroke-width="2"/></svg>Puertas</button><button data-t="cam"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 11l3-6h10l3 6" fill="#8fc6ff" stroke="#111" stroke-width="2"/><rect x="3" y="11" width="34" height="25" rx="5" fill="#8fc6ff" stroke="#111" stroke-width="2"/><circle cx="20" cy="24" r="10" fill="#223" stroke="#fff" stroke-width="2"/><g class="oj" style="transform-origin:20px 22px" fill="#fff"><circle cx="17" cy="22" r="2"/><circle cx="23" cy="22" r="2"/></g><path d="M16 27q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.5"/><circle class="fl" cx="33" cy="9" r="5" fill="#fff6a8"/></svg>Cámara</button><button data-t="clima">Clima</button><button data-t="luces">Luces</button><button data-t="bocina">Bocina</button><button data-t="rev"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="29" width="26" height="9" rx="3" fill="#777" stroke="#111" stroke-width="2"/><g class="pa"><path d="M20 30V17" stroke="#ddd" stroke-width="5"/><circle cx="20" cy="13" r="11" fill="#c9a6ff" stroke="#111" stroke-width="2"/><g class="oj" style="transform-origin:20px 11px" fill="#111"><circle cx="16" cy="11" r="2.2"/><circle cx="24" cy="11" r="2.2"/></g><path d="M16 17q4 3 8 0" fill="none" stroke="#111" stroke-width="2"/></g></svg>D / R</button></div>
+<div id="top"><button data-t="door"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" rx="3" fill="#223" stroke="#111" stroke-width="2"/><g class="hi"><rect x="8" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="hd"><rect x="20" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="oj" style="transform-origin:20px 15px" fill="#111"><circle cx="14" cy="15" r="2.2"/><circle cx="26" cy="15" r="2.2"/></g><path d="M15 25q5 5 10 0" fill="none" stroke="#111" stroke-width="2"/></svg>Puertas</button><button data-t="cam"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 11l3-6h10l3 6" fill="#8fc6ff" stroke="#111" stroke-width="2"/><rect x="3" y="11" width="34" height="25" rx="5" fill="#8fc6ff" stroke="#111" stroke-width="2"/><circle cx="20" cy="24" r="10" fill="#223" stroke="#fff" stroke-width="2"/><g class="oj" style="transform-origin:20px 22px" fill="#fff"><circle cx="17" cy="22" r="2"/><circle cx="23" cy="22" r="2"/></g><path d="M16 27q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.5"/><circle class="fl" cx="33" cy="9" r="5" fill="#fff6a8"/></svg>Cámara</button><button data-t="clima"><span class="emoji">🌦️</span>Clima</button><button data-t="luces"><span class="emoji">💡</span>Luces</button><button data-t="bocina"><span class="emoji">📣</span>Bocina</button><button data-t="rev"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="29" width="26" height="9" rx="3" fill="#777" stroke="#111" stroke-width="2"/><g class="pa"><path d="M20 30V17" stroke="#ddd" stroke-width="5"/><circle cx="20" cy="13" r="11" fill="#c9a6ff" stroke="#111" stroke-width="2"/><g class="oj" style="transform-origin:20px 11px" fill="#111"><circle cx="16" cy="11" r="2.2"/><circle cx="24" cy="11" r="2.2"/></g><path d="M16 17q4 3 8 0" fill="none" stroke="#111" stroke-width="2"/></g></svg>D / R</button></div>
 <div id="ped"><button data-k="ArrowDown"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 2h16l10 10v16L28 38H12L2 28V12z" fill="#e8352a" stroke="#fff" stroke-width="2"/><g class="oj" style="transform-origin:20px 12px" fill="#111"><circle cx="14" cy="12" r="2.2"/><circle cx="26" cy="12" r="2.2"/></g><text x="20" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PARE</text></svg>Freno</button><button data-k="ArrowUp"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="co"><path class="fu" d="M15 30q5 14 10 0z" fill="#ff7a1a"/><path d="M13 22l-7 10h9zM27 22l7 10h-9z" fill="#e8352a" stroke="#111" stroke-width="2"/><path d="M20 1q12 10 7 30H13Q8 11 20 1z" fill="#ffc400" stroke="#111" stroke-width="2"/><g class="oj" style="transform-origin:20px 15px" fill="#111"><circle cx="17" cy="15" r="2.2"/><circle cx="23" cy="15" r="2.2"/></g><path d="M16 21q4 6 8 0z" fill="#7a1f2b"/></g></svg>Gas</button></div>
-<div id="ini"><h1>Ruta 26</h1><div>Para en cada paradero (zona amarilla), abre las puertas<br>y respeta los semáforos. Frena suave.<br><br>Gira el volante con el dedo. Teclado: flechas, P, C, R</div><button id="go">Arrancar</button></div></div>
+<div id="ini"><h1>Ruta 26</h1><div>Para en cada paradero (zona amarilla), abre las puertas<br>y respeta los semáforos. Frena suave.<br><br>Gira el volante con el dedo. Teclado: flechas, P, C, R</div><button id="go" type="button">▶️ ARRANCAR RECORRIDO</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=THREE,$=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a);
@@ -231,7 +235,7 @@ box(1.8,.65,4.2,c,0,.7,0,g);box(1.65,.6,2.1,glass,0,1.3,-.2,g);box(1.7,.1,1.8,c,
 // Estado
 const b={x:0,z:0,h:0,v:0,st:0,s:30};Object.assign(b,at(30,2.75));
 let servido=-1,abierta=false,rev=1,vista=0,pax=0,plata=0,conf=100,next=0,tm=0,cola=0,hit=0,msgT=0,run=false,snd;
-let clima=0,faros=false,beep=null;
+let clima=0,faros=false,beep=null,climaTimer=0;
 const rainGeo=new T.BufferGeometry(),rainPos=new Float32Array(900*6);
 for(let i=0;i<900;i++){const x=rnd(-90,90),y=rnd(5,65),z=rnd(-90,90),k=i*6;rainPos.set([x,y,z,x-.6,y-2.2,z-.3],k)}
 rainGeo.setAttribute('position',new T.BufferAttribute(rainPos,3));
@@ -240,8 +244,10 @@ const foco1=new T.SpotLight(0xfff2c2,0,55,Math.PI/5,.4,1.4),foco2=new T.SpotLigh
 sc.add(foco1,foco2);
 const keys={};
 const say=(t,s=2.5)=>{$('msg').textContent=t;msgT=s};
+function aplicarClima(n,avisar=true){clima=n;const names=['Soleado','Lluvia','Nublado','Niebla'];lluvia.visible=clima===1;sc.background=new T.Color([0x9cc3e6,0x647b91,0x9aa7b0,0x87939b][clima]);sc.fog.color.copy(sc.background);sc.fog.near=clima===3?18:90;sc.fog.far=clima===3?125:420;if(avisar)say('Clima aleatorio: '+names[clima],2)}
+function climaAleatorio(){let n=Math.floor(Math.random()*4);if(n===clima)n=(n+1+Math.floor(Math.random()*3))%4;aplicarClima(n)}
 function act(a){
-if(a==='clima'){clima=(clima+1)%4;const names=['Soleado','Lluvia','Nublado','Niebla'];lluvia.visible=clima===1;sc.background=new T.Color([0x9cc3e6,0x647b91,0x9aa7b0,0x87939b][clima]);sc.fog.color.copy(sc.background);sc.fog.near=clima===3?18:90;sc.fog.far=clima===3?125:420;say('Clima: '+names[clima],2);return}
+if(a==='clima'){climaAleatorio();return}
 if(a==='luces'){faros=!faros;foco1.intensity=foco2.intensity=faros?3.5:0;say(faros?'Luces encendidas':'Luces apagadas',1.5);return}
 if(a==='bocina'){if(!beep){try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=390;g.gain.value=.0001;o.connect(g).connect(ac.destination);o.start();beep={o,g,ac}}catch(e){}}if(beep){beep.ac.resume();beep.g.gain.setTargetAtTime(.07,beep.ac.currentTime,.02);setTimeout(()=>beep.g.gain.setTargetAtTime(.0001,beep.ac.currentTime,.04),450)}say('Bocina',.6);return}
 if(a=='cam'){vista^=1;cab.visible=!!vista;ext.visible=!vista}
@@ -261,8 +267,10 @@ rueda.onpointerup=rueda.onpointercancel=()=>dedo=null;
 document.querySelectorAll('#app button[data-k],#app button[data-t]').forEach(el=>{const k=el.dataset.k;
 el.onpointerdown=e=>{e.preventDefault();if(k){el.setPointerCapture(e.pointerId);keys[k]=true;el.classList.add('on')}else act(el.dataset.t)};
 el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>{if(k){keys[k]=false;el.classList.remove('on')}}});
-$('go').onclick=()=>{$('ini').remove();run=true;say('Primer paradero: '+stops[0].nom,4);
-try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';f.frequency.value=220;g.gain.value=.05;o.connect(f).connect(g).connect(a.destination);o.start();snd=o}catch(e){}};
+function iniciarRecorrido(e){if(e){e.preventDefault();e.stopPropagation()}if(run)return;run=true;$('ini').style.display='none';climaAleatorio();say('Primer paradero: '+stops[0].nom,4);
+try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';f.frequency.value=220;g.gain.value=.05;o.connect(f).connect(g).connect(a.destination);o.start();snd=o}catch(e){}}
+$('go').addEventListener('pointerdown',iniciarRecorrido,{passive:false});
+$('go').addEventListener('click',iniciarRecorrido);
 const mx=$('map').getContext('2d');mx.scale(3,3);const mp=(x,z,c,r)=>{mx.fillStyle=c;mx.beginPath();mx.arc(100-x*.36,45+z*.25,r,0,7);mx.fill()};
 function camino(f){let d=(stops[next].s-b.s+LEN)%LEN,dir=1;if(d>LEN-150){d=LEN-d;dir=-1}
 for(let i=0;i<d;i+=10){const q=at(b.s+dir*i);f(q.x,q.z)}const q=at(stops[next].s);f(q.x,q.z)}
@@ -276,6 +284,7 @@ $('info').innerHTML=`Siguiente paradero:<br><b>${stops[next].nom}</b><br>Amarill
 $('map').onpointerdown=()=>{if(!run)return;abierto=true;for(const k in keys)keys[k]=false;$('grande').hidden=false;mapaGrande()};
 $('x').onclick=()=>{abierto=false;$('grande').hidden=true};
 function update(dt){
+climaTimer+=dt;if(climaTimer>75+Math.random()*45){climaTimer=0;climaAleatorio()}
 const gas=keys.ArrowUp&&!abierta,fr=keys.ArrowDown;
 if(keys.ArrowUp&&abierta)say('Cierra las puertas para arrancar',1);
 let sp=Math.abs(b.v);
