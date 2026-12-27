@@ -77,7 +77,7 @@ button,#wheel,#map{touch-action:none;-webkit-touch-callout:none;-webkit-tap-high
 <script>
 const T=THREE,$=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a);
 const ren=new T.WebGLRenderer({antialias:true});
-ren.setPixelRatio(Math.min(devicePixelRatio,1.25));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+ren.setPixelRatio(Math.min(devicePixelRatio,1.35));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.12;
 $('app').prepend(ren.domElement);
 const sc=new T.Scene();sc.background=new T.Color(0x9cc3e6);sc.fog=new T.Fog(0xb8d2ea,90,420);
 const cam=new T.PerspectiveCamera(65,1,.1,900);
@@ -97,11 +97,13 @@ const at=(s,l=0)=>{const q=S[((Math.round(s/LEN*N)%N)+N)%N];return{x:q.x+q.rx*l,
 function ribbon(a,b,y,c){const v=[],ix=[];for(let i=0;i<=N;i++){const q=S[i%N];v.push(q.x+q.rx*a,y,q.z+q.rz*a,q.x+q.rx*b,y,q.z+q.rz*b);if(i<N){const k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2)}}
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
 const m=new T.Mesh(g,mat(c,{side:T.DoubleSide}));m.receiveShadow=true;sc.add(m)}
-ribbon(-8,8,.01,0xa9a69f);ribbon(-5.5,5.5,.03,0x34373b);ribbon(-.22,-.08,.05,0xf2c200);ribbon(.08,.22,.05,0xf2c200);ribbon(-5.2,-5.05,.05,0xdddddd);ribbon(5.05,5.2,.05,0xdddddd);
+ribbon(-8,8,.01,0xa9a69f);ribbon(-8,-5.5,.025,0xb9b8b1);ribbon(5.5,8,.025,0xb9b8b1);ribbon(-5.5,5.5,.03,0x34373b);ribbon(-5.58,-5.42,.08,0x777b7d);ribbon(5.42,5.58,.08,0x777b7d);ribbon(-.22,-.08,.05,0xf2c200);ribbon(.08,.22,.05,0xf2c200);ribbon(-5.2,-5.05,.05,0xdddddd);ribbon(5.05,5.2,.05,0xdddddd);
 // Ciudad
 function tex(base){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,128,128);
-for(let y=8;y<128;y+=30)for(let x=8;x<128;x+=30){g.fillStyle=Math.random()<.2?'#d9c58a':'#3c556b';g.fillRect(x,y,18,20);g.fillStyle='#fff5';g.fillRect(x,y,18,3)}
-return mat(0xffffff,{map:new T.CanvasTexture(c)})}
+g.fillStyle='#ffffff18';g.fillRect(0,0,128,5);g.fillStyle='#00000012';g.fillRect(0,62,128,4);
+for(let y=10;y<128;y+=27)for(let x=8;x<128;x+=25){g.fillStyle='#263c50';g.fillRect(x,y,17,19);g.fillStyle=Math.random()<.18?'#ffe7a1':'#8fc2d5';g.fillRect(x+2,y+2,13,14);g.fillStyle='#ffffff70';g.fillRect(x+2,y+2,13,2);g.fillStyle='#ffffff30';g.fillRect(x+7,y+2,2,14)}
+g.fillStyle='#33333320';for(let y=0;y<128;y+=4)g.fillRect(0,y,128,1);
+return mat(0xffffff,{map:new T.CanvasTexture(c),roughness:.88})}
 const fac=['#b5654a','#d8cfbd','#8d98a3','#c99b5f','#7f9a8c'].map(tex),roof=mat(0x555555);
 const clear=(x,z,d)=>S.every(q=>(q.x-x)**2+(q.z-z)**2>d*d);
 const casas=[[],[],[],[],[]],troncos=[],copas=[];
@@ -156,7 +158,10 @@ for(const x of[-1.12,1.12]){tubo(.18,11,paint,x,2.99,0);for(const z of[3.6,-3.4]
 box(1.6,.25,3,0xd5d8da,0,3.32,-1,ext);
 for(const x of[-1.6,1.6]){box(.5,.06,.06,0x111111,x*.9,2.6,5.45,ext);box(.14,.55,.3,0x111111,x,2.35,5.45,ext)}
 const lc=document.createElement('canvas');lc.width=256;lc.height=48;const lg=lc.getContext('2d');lg.fillStyle='#111';lg.fillRect(0,0,256,48);lg.fillStyle='#ffb000';lg.font='bold 30px sans-serif';lg.textAlign='center';lg.fillText('26  TERMINAL',128,35);
-const letrero=new T.Mesh(new T.PlaneGeometry(1.9,.36),new T.MeshBasicMaterial({map:new T.CanvasTexture(lc)}));letrero.position.set(0,3.02,5.52);ext.add(letrero);box(2.5,1.1,10.9,glass,0,2.3,0,ext);box(2.6,.35,11,0xf1f1ee,0,3.02,0,ext);
+const letrero=new T.Mesh(new T.PlaneGeometry(1.9,.36),new T.MeshBasicMaterial({map:new T.CanvasTexture(lc)}));letrero.position.set(0,3.02,5.52);ext.add(letrero);
+const marca=document.createElement('canvas');marca.width=512;marca.height=96;const mg=marca.getContext('2d');mg.fillStyle='#102b49';mg.fillRect(0,0,512,96);mg.fillStyle='#ffc400';mg.fillRect(0,0,18,96);mg.fillStyle='#fff';mg.font='bold 62px sans-serif';mg.textAlign='center';mg.fillText('RUTA 26',270,68);mg.font='bold 23px sans-serif';mg.fillStyle='#ffc400';mg.fillText('SERVICIO URBANO',270,90);
+const marcaTex=new T.CanvasTexture(marca);for(const side of[-1,1]){const decal=new T.Mesh(new T.PlaneGeometry(2.65,.5),new T.MeshBasicMaterial({map:marcaTex,side:T.DoubleSide}));decal.position.set(side*1.31,1.12,0);decal.rotation.y=side*Math.PI/2;ext.add(decal)}
+box(2.5,1.1,10.9,glass,0,2.3,0,ext);box(2.6,.35,11,0xf1f1ee,0,3.02,0,ext);
 for(let z=-5.4;z<=5.4;z+=1.8)box(2.62,1.1,.14,paint,0,2.3,z,ext);
 for(const x of[-.85,.85]){box(.4,.2,.05,mat(0xffffee,{emissive:0x999977}),x,.9,5.52,ext);box(.3,.3,.05,mat(0xaa1111,{emissive:0x440000}),x,1,-5.52,ext)}
 const doors=[3.9,-1].map(z=>{const d=box(.08,2.2,1.3,glass,-1.32,1.65,z,ext);d.userData.z=z;return d});
