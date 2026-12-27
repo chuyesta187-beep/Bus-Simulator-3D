@@ -36,7 +36,7 @@ button.on,#go{background:var(--a);color:#15191e}
 #ped button{border:3px solid #111;border-radius:14px;background:repeating-linear-gradient(#777 0 5px,#444 5px 11px);text-shadow:0 1px 3px #000;box-shadow:0 6px 0 #111}
 #ped button.on{filter:brightness(1.5);transform:translateY(4px);box-shadow:0 2px 0 #111;color:#fff}
 #top button,#ped button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-#top button{height:66px;width:72px;font-size:11px}
+#top button{height:54px;min-width:62px;width:auto;padding:0 9px;font-size:11px} #top{gap:5px;max-width:98vw;flex-wrap:wrap;justify-content:center}
 button svg{width:40px;height:40px;overflow:visible;pointer-events:none;animation:flota 2s ease-in-out infinite}
 .oj{animation:parpa 3.5s infinite;transform-origin:20px 16px}
 .fl{animation:brillo 1.6s infinite}.vi{animation:viento .5s linear infinite}
@@ -70,7 +70,7 @@ button,#wheel,#map{touch-action:none;-webkit-touch-callout:none;-webkit-tap-high
 <div id="msg" class="p"></div>
 <div id="grande" hidden><canvas width="600" height="600"></canvas><div id="info"></div><button id="x" aria-label="Cerrar mapa">✕</button></div>
 <div id="wheel" aria-label="Volante"></div>
-<div id="top"><button data-t="door"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" rx="3" fill="#223" stroke="#111" stroke-width="2"/><g class="hi"><rect x="8" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="hd"><rect x="20" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="oj" style="transform-origin:20px 15px" fill="#111"><circle cx="14" cy="15" r="2.2"/><circle cx="26" cy="15" r="2.2"/></g><path d="M15 25q5 5 10 0" fill="none" stroke="#111" stroke-width="2"/></svg>Puertas</button><button data-t="cam"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 11l3-6h10l3 6" fill="#8fc6ff" stroke="#111" stroke-width="2"/><rect x="3" y="11" width="34" height="25" rx="5" fill="#8fc6ff" stroke="#111" stroke-width="2"/><circle cx="20" cy="24" r="10" fill="#223" stroke="#fff" stroke-width="2"/><g class="oj" style="transform-origin:20px 22px" fill="#fff"><circle cx="17" cy="22" r="2"/><circle cx="23" cy="22" r="2"/></g><path d="M16 27q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.5"/><circle class="fl" cx="33" cy="9" r="5" fill="#fff6a8"/></svg>Cámara</button><button data-t="rev"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="29" width="26" height="9" rx="3" fill="#777" stroke="#111" stroke-width="2"/><g class="pa"><path d="M20 30V17" stroke="#ddd" stroke-width="5"/><circle cx="20" cy="13" r="11" fill="#c9a6ff" stroke="#111" stroke-width="2"/><g class="oj" style="transform-origin:20px 11px" fill="#111"><circle cx="16" cy="11" r="2.2"/><circle cx="24" cy="11" r="2.2"/></g><path d="M16 17q4 3 8 0" fill="none" stroke="#111" stroke-width="2"/></g></svg>D / R</button></div>
+<div id="top"><button data-t="door"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" rx="3" fill="#223" stroke="#111" stroke-width="2"/><g class="hi"><rect x="8" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="hd"><rect x="20" y="5" width="12" height="30" fill="#5fd0a0" stroke="#111" stroke-width="2"/></g><g class="oj" style="transform-origin:20px 15px" fill="#111"><circle cx="14" cy="15" r="2.2"/><circle cx="26" cy="15" r="2.2"/></g><path d="M15 25q5 5 10 0" fill="none" stroke="#111" stroke-width="2"/></svg>Puertas</button><button data-t="cam"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 11l3-6h10l3 6" fill="#8fc6ff" stroke="#111" stroke-width="2"/><rect x="3" y="11" width="34" height="25" rx="5" fill="#8fc6ff" stroke="#111" stroke-width="2"/><circle cx="20" cy="24" r="10" fill="#223" stroke="#fff" stroke-width="2"/><g class="oj" style="transform-origin:20px 22px" fill="#fff"><circle cx="17" cy="22" r="2"/><circle cx="23" cy="22" r="2"/></g><path d="M16 27q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.5"/><circle class="fl" cx="33" cy="9" r="5" fill="#fff6a8"/></svg>Cámara</button><button data-t="clima">Clima</button><button data-t="luces">Luces</button><button data-t="bocina">Bocina</button><button data-t="rev"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="29" width="26" height="9" rx="3" fill="#777" stroke="#111" stroke-width="2"/><g class="pa"><path d="M20 30V17" stroke="#ddd" stroke-width="5"/><circle cx="20" cy="13" r="11" fill="#c9a6ff" stroke="#111" stroke-width="2"/><g class="oj" style="transform-origin:20px 11px" fill="#111"><circle cx="16" cy="11" r="2.2"/><circle cx="24" cy="11" r="2.2"/></g><path d="M16 17q4 3 8 0" fill="none" stroke="#111" stroke-width="2"/></g></svg>D / R</button></div>
 <div id="ped"><button data-k="ArrowDown"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 2h16l10 10v16L28 38H12L2 28V12z" fill="#e8352a" stroke="#fff" stroke-width="2"/><g class="oj" style="transform-origin:20px 12px" fill="#111"><circle cx="14" cy="12" r="2.2"/><circle cx="26" cy="12" r="2.2"/></g><text x="20" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PARE</text></svg>Freno</button><button data-k="ArrowUp"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="co"><path class="fu" d="M15 30q5 14 10 0z" fill="#ff7a1a"/><path d="M13 22l-7 10h9zM27 22l7 10h-9z" fill="#e8352a" stroke="#111" stroke-width="2"/><path d="M20 1q12 10 7 30H13Q8 11 20 1z" fill="#ffc400" stroke="#111" stroke-width="2"/><g class="oj" style="transform-origin:20px 15px" fill="#111"><circle cx="17" cy="15" r="2.2"/><circle cx="23" cy="15" r="2.2"/></g><path d="M16 21q4 6 8 0z" fill="#7a1f2b"/></g></svg>Gas</button></div>
 <div id="ini"><h1>Ruta 26</h1><div>Para en cada paradero (zona amarilla), abre las puertas<br>y respeta los semáforos. Frena suave.<br><br>Gira el volante con el dedo. Teclado: flechas, P, C, R</div><button id="go">Arrancar</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -136,6 +136,38 @@ const g=new T.Group();g.position.set(c.x,0,c.z);g.rotation.y=c.h;sc.add(g);
 box(1.6,.15,5,0x23636b,0,2.7,0,g);for(const k of[-2.3,2.3])box(.15,2.7,.15,0x444444,-.6,1.35,k,g);box(.1,1.7,4.6,mat(0xaaddee,{transparent:true,opacity:.45}),-.7,1.3,0,g);
 return{s,nom:['Parque','Mercado','Estadio','Hospital','Terminal'][i],gente:[]}});
 function fill(st){while(st.gente.length<3+Math.random()*4){const p=at(st.s+rnd(-4,4),rnd(5.9,7));st.gente.push(person(p.x,p.z))}}
+
+// Lugares reconocibles junto a cada parada: no son solo marquesinas repetidas.
+function landmark(st,i){
+ const p=at(st.s,-15),g=new T.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.h;sc.add(g);
+ const tree=(x,z)=>{cyl(.22,.3,2.2,0x68452c,x,1.1,z,g);const crown=new T.Mesh(new T.IcosahedronGeometry(1.35,1),mat(0x328044,{flatShading:true}));crown.position.set(x,2.7,z);crown.castShadow=true;g.add(crown)};
+ if(i===0){ // Parque: césped, senderos, bancos y árboles
+  box(24,.12,24,0x4c9b50,0,-.01,0,g);
+  box(2,.08,22,0xd8c79a,0,.08,0,g);box(22,.08,2,0xd8c79a,0,.09,0,g);
+  [[-8,-8],[8,-8],[-8,8],[8,8]].forEach(q=>tree(q[0],q[1]));
+  for(const z of[-5,5]){box(3,.18,.55,0x75462a,0,.7,z,g);box(.18,.7,.55,0x444444,-1.2,.35,z,g);box(.18,.7,.55,0x444444,1.2,.35,z,g)}
+  box(5,.16,3,0x55aadd,0,.2,-9,g);
+ }else if(i===1){ // Mercado
+  box(20,4,13,0xe3d2b2,0,2,0,g);box(21,.5,14,0xb63d2d,0,4.2,0,g);
+  box(7,2.4,.18,0x8ed1df,0,1.8,6.6,g);box(4,2,.2,0x4b3527,-6,1.6,6.7,g);box(4,2,.2,0x4b3527,6,1.6,6.7,g);
+  box(12,.5,1.2,0xf0b72f,0,3.1,7.2,g);
+ }else if(i===2){ // Estadio
+  const oval=new T.Mesh(new T.CylinderGeometry(12,12,1.5,32,1,true),mat(0x9ba5ad,{side:T.DoubleSide}));oval.position.y=1;g.add(oval);
+  const field=new T.Mesh(new T.CircleGeometry(9,32),mat(0x438b4b));field.rotation.x=-Math.PI/2;field.position.y=1.8;g.add(field);
+  for(let y=2;y<5;y+=.8){const ring=new T.Mesh(new T.TorusGeometry(10+y*.35,.35,6,40),mat(y%2?0xeeeeee:0x3266a0));ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring)}
+  box(3,1.5,.3,0xffffff,0,2,10,g);
+ }else if(i===3){ // Hospital con cruz visible
+  box(19,10,13,0xe9edf0,0,5,0,g);box(20,.5,14,0x3b82a0,0,10.1,0,g);
+  for(let y=2;y<9;y+=2.2)for(let x of[-6,0,6])box(2,1.1,.12,0x73b9d0,x,y,6.6,g);
+  box(1.2,5,.3,0xd93636,0,8,6.8,g);box(4.5,1.2,.3,0xd93636,0,8,6.82,g);
+  box(5,.5,2,0x3b82a0,0,.3,8,g);
+ }else{ // Terminal: andenes y cubierta
+  box(22,.35,15,0x777e87,0,.15,0,g);box(22,.4,16,0x245a7a,0,5,0,g);
+  for(let x of[-9,-3,3,9])box(.35,5,.35,0x555d66,x,2.5,0,g);
+  for(let x of[-7,0,7]){box(4,.08,5,0xdddddd,x,.4,7,g);box(3,.18,.3,0xffc400,x,1,7,g)}
+ }
+}
+stops.forEach((st,i)=>landmark(st,i));
 stops.forEach(fill);
 // Semáforos
 const lights=[.05,.18,.36,.54,.74,.92].map((u,i)=>{const s=u*LEN,p=at(s,6),l=at(s,2.75);box(.2,5,.2,0x333333,p.x,2.5,p.z);box(.6,1.7,.6,0x111111,p.x,5.3,p.z);
@@ -199,9 +231,20 @@ box(1.8,.65,4.2,c,0,.7,0,g);box(1.65,.6,2.1,glass,0,1.3,-.2,g);box(1.7,.1,1.8,c,
 // Estado
 const b={x:0,z:0,h:0,v:0,st:0,s:30};Object.assign(b,at(30,2.75));
 let servido=-1,abierta=false,rev=1,vista=0,pax=0,plata=0,conf=100,next=0,tm=0,cola=0,hit=0,msgT=0,run=false,snd;
+let clima=0,faros=false,beep=null;
+const rainGeo=new T.BufferGeometry(),rainPos=new Float32Array(900*6);
+for(let i=0;i<900;i++){const x=rnd(-90,90),y=rnd(5,65),z=rnd(-90,90),k=i*6;rainPos.set([x,y,z,x-.6,y-2.2,z-.3],k)}
+rainGeo.setAttribute('position',new T.BufferAttribute(rainPos,3));
+const lluvia=new T.LineSegments(rainGeo,new T.LineBasicMaterial({color:0xc9e8ff,transparent:true,opacity:.55}));lluvia.visible=false;sc.add(lluvia);
+const foco1=new T.SpotLight(0xfff2c2,0,55,Math.PI/5,.4,1.4),foco2=new T.SpotLight(0xfff2c2,0,55,Math.PI/5,.4,1.4);
+sc.add(foco1,foco2);
 const keys={};
 const say=(t,s=2.5)=>{$('msg').textContent=t;msgT=s};
-function act(a){if(a=='cam'){vista^=1;cab.visible=!!vista;ext.visible=!vista}
+function act(a){
+if(a==='clima'){clima=(clima+1)%4;const names=['Soleado','Lluvia','Nublado','Niebla'];lluvia.visible=clima===1;sc.background=new T.Color([0x9cc3e6,0x647b91,0x9aa7b0,0x87939b][clima]);sc.fog.color.copy(sc.background);sc.fog.near=clima===3?18:90;sc.fog.far=clima===3?125:420;say('Clima: '+names[clima],2);return}
+if(a==='luces'){faros=!faros;foco1.intensity=foco2.intensity=faros?3.5:0;say(faros?'Luces encendidas':'Luces apagadas',1.5);return}
+if(a==='bocina'){if(!beep){try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=390;g.gain.value=.0001;o.connect(g).connect(ac.destination);o.start();beep={o,g,ac}}catch(e){}}if(beep){beep.ac.resume();beep.g.gain.setTargetAtTime(.07,beep.ac.currentTime,.02);setTimeout(()=>beep.g.gain.setTargetAtTime(.0001,beep.ac.currentTime,.04),450)}say('Bocina',.6);return}
+if(a=='cam'){vista^=1;cab.visible=!!vista;ext.visible=!vista}
 if(a=='rev'){if(Math.abs(b.v)<.3){rev*=-1;b.v=0;document.querySelector('[data-t=rev]').classList.toggle('atras',rev<0)}else say('Detén el bus para cambiar de marcha')}
 if(a=='door'){if(Math.abs(b.v)>.3){say('Detén el bus para abrir');return}abierta=!abierta;document.querySelector('[data-t=door]').classList.toggle('abierta',abierta);if(!abierta){cola=0;return}
 const st=stops[next],d=Math.hypot(at(st.s,2.75).x-b.x,at(st.s,2.75).z-b.z);
@@ -278,6 +321,8 @@ const fx=Math.sin(b.h),fz=Math.cos(b.h);
 if(vista){const x=.6,z=2.9,px=b.x+x*fz+z*fx,pz=b.z-x*fx+z*fz;cam.position.set(px,2.7,pz);cam.lookAt(px+fx*10,1.65,pz+fz*10)}
 else{cam.position.lerp(new T.Vector3(b.x-fx*17,7.5,b.z-fz*17),run?Math.min(1,dt*4):1);cam.lookAt(b.x+fx*5,2,b.z+fz*5)}
 sun.position.set(b.x+40,70,b.z+25);sun.target.position.set(b.x,0,b.z);
+foco1.position.set(b.x+Math.sin(b.h)*5,2.3,b.z+Math.cos(b.h)*5);foco2.position.copy(foco1.position);foco1.target.position.set(b.x+Math.sin(b.h)*35,0,b.z+Math.cos(b.h)*35);foco2.target.position.copy(foco1.target.position);
+if(clima===1){const a=rainGeo.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*34;if(y<0)y=rnd(25,65);a.setY(i,y)}a.needsUpdate=true;}
 if(vista){pintaTablero();dado.rotation.z=b.st*.8}ren.render(sc,cam)}
 requestAnimationFrame(loop);
 </script>
