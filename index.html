@@ -28,10 +28,28 @@
 #rotateNotice{display:none;position:fixed;inset:0;z-index:20;background:#101b28f5;color:white;place-items:center;text-align:center;padding:25px}
 #rotateNotice .inner{max-width:280px;font-weight:800;font-size:20px}
 #rotateNotice span{display:block;font-size:48px;margin-bottom:12px}
-@media (orientation:portrait) and (max-width:900px){
-  #rotateNotice{display:grid}
+/* Adaptación para teléfonos en vertical y pantallas pequeñas */
+@media (max-width:600px) and (orientation:portrait) {
+  #rotateNotice{display:none!important}
+  #top{top:6px;left:6px;right:6px;gap:4px}
+  .panel{padding:5px 7px;border-radius:10px}
+  .stat{font-size:9px}
+  .big{font-size:14px}
+  #mission{top:62px;left:6px;right:104px;max-width:none;font-size:10px;padding:7px;line-height:1.25}
+  #mapbox{top:62px;right:6px;width:92px;height:92px;padding:4px;border-radius:10px}
+  #controls{bottom:7px;padding:0 7px;gap:5px;align-items:end}
+  .group{gap:5px}
+  .btn{min-width:40px;min-height:46px;padding:5px 4px;border-radius:11px;font-size:13px}
+  .pedal{min-width:46px;height:58px}
+  .label{font-size:8px}
+  #door,#camera{min-width:39px}
+  #start{padding:12px}
+  .startcard{padding:18px 16px;border-radius:17px;max-width:360px}
+  .startcard h1{font-size:22px}
+  .startcard p{font-size:12px;line-height:1.4;margin:8px 0}
+  .startcard>div{font-size:38px!important}
+  .primary{padding:12px;font-size:14px}
 }
-
 </style>
 </head>
 <body>
