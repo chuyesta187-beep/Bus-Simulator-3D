@@ -137,9 +137,10 @@ public final class SetupCommand extends ListenerAdapter {
     private void log(Guild guild, String text) {
         String channelId = System.getenv("BOTZI_LOG_CHANNEL_ID");
         if (channelId == null || channelId.isBlank()) return;
-        guild.getTextChannelById(channelId).ifPresent(channel ->
-            channel.sendMessage("🧾 **BOTZI** · " + text).queue()
-        );
+        var channel = guild.getTextChannelById(channelId);
+        if (channel != null) {
+            channel.sendMessage("🧾 **BOTZI** · " + text).queue();
+        }
     }
 
     private record CategorySpec(String name, List<String> channels) {}
